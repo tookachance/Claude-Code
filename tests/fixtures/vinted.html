@@ -1,0 +1,25 @@
+<!doctype html><title>Sell an item</title>
+<!-- MOCK page for tests. Real React controlled inputs; brand and condition appear after a category is picked. -->
+<style>body{font:15px sans-serif;max-width:560px;margin:24px} label{display:block;margin-top:10px}</style>
+<div id="root"></div><script src="/react.js"></script><script src="/react-dom.js"></script>
+<script>
+const e=React.createElement,{useState}=React;
+function App(){
+  const [v,set]=useState({title:'',description:'',price:'',brand:'',condition:'',cat:''}),[open,setOpen]=useState('');
+  const up=k=>ev=>set(s=>({...s,[k]:ev.target.value}));
+  window.state=v; window.photoNames??=[];
+  const list=(k,opts)=>open===k&&e('ul',null,opts.map(o=>e('li',{key:o},e('div',{role:'button',id:k+'-'+o,onClick:()=>{set(s=>({...s,[k]:o}));setOpen('')}},o))));
+  return e('div',null,
+    e('input',{type:'file',multiple:true,'data-testid':'add-photos-input',style:{display:'none'},onChange:ev=>{window.photoNames.push(...[...ev.target.files].map(f=>f.name))}}),
+    e('label',{htmlFor:'title'},'Title'),e('input',{id:'title',name:'title',value:v.title,onChange:up('title')}),
+    e('label',{htmlFor:'description'},'Describe your item'),e('textarea',{id:'description',value:v.description,onChange:up('description')}),
+    e('button',{type:'button',id:'cat',onClick:()=>set(s=>({...s,cat:'jeans'}))},'Category'),
+    v.cat&&e('div',null,
+      e('input',{id:'brand',value:v.brand,onChange:ev=>{up('brand')(ev);setOpen('brand')}}),list('brand',['Lee',"Levi's"]),
+      e('input',{id:'condition',readOnly:true,value:v.condition,onClick:()=>setOpen('condition')}),list('condition',['New with tags','Very good','Good','Satisfactory'])),
+    e('label',{htmlFor:'price'},'Price'),e('input',{id:'price',value:v.price,onChange:up('price'),onBlur:()=>set(s=>({...s,price:s.price&&'$'+Number(s.price.replace('$','')).toFixed(2)}))}),
+    e('button',{type:'button',onClick:()=>{window.published=true}},'Upload'));
+}
+// Render late, like a real single-page app.
+setTimeout(()=>ReactDOM.createRoot(document.getElementById('root')).render(e(App)),800);
+</script>

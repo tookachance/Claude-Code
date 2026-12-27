@@ -1,0 +1,13 @@
+<!doctype html><title>Sell an item</title>
+<!-- MOCK page for tests. One single-file input per photo slot, and a shipping price trap. -->
+<style>body{font:15px sans-serif;max-width:560px;margin:24px} label{display:block;margin-top:10px}</style>
+<form onsubmit="window.published=true;return false">
+<div id="slots"></div>
+<label for="d">Description</label><textarea id="d" name="description" maxlength="1000"></textarea>
+<label for="s">Shipping price</label><input id="s" name="shippingPrice">
+<label for="p">Item price</label><input id="p" name="priceAmount" type="number">
+<button type="submit">List item</button></form>
+<script>
+window.photoNames=[];
+for(let i=0;i<8;i++){const x=document.createElement('input');x.type='file';x.accept='image/*';x.hidden=true;x.onchange=()=>photoNames.push(x.files[0].name);slots.append(x)}
+</script>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clothing Cross-Lister</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-listing" aria-controls="view-listing" aria-selected="true">Listing</button>
+    <button role="tab" id="tab-inventory" aria-controls="view-inventory" aria-selected="false">Inventory <span id="count"></span></button>
+  </nav>
+
+  <main id="view-listing" role="tabpanel" aria-labelledby="tab-listing">
+    <details id="import">
+      <summary>Paste JSON or import a CSV</summary>
+      <label for="json">JSON</label>
+      <textarea id="json" rows="5" spellcheck="false" placeholder='{"title": "Levi&apos;s 501 Jeans", "price": 45}'></textarea>
+      <div class="row">
+        <button type="button" id="json-fill">Fill form from JSON</button>
+        <button type="button" id="file-import">Import a file</button>
+        <input type="file" id="file" accept=".json,.csv,application/json,text/csv" hidden>
+      </div>
+      <div id="queue" hidden>
+        <label for="queue-pick">Imported items</label>
+        <select id="queue-pick"></select>
+      </div>
+    </details>
+    <div id="import-msg" class="msg" role="status" hidden></div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <span class="label" id="photos-label">Photos <span class="count" id="photo-count">0/16</span></span>
+        <div id="drop">
+          <ul id="thumbs" aria-labelledby="photos-label"></ul>
+          <button type="button" id="photo-add">Drop photos here, or choose files</button>
+          <input type="file" id="photo-file" accept="image/*" multiple hidden>
+        </div>
+        <p class="hint">The first photo is the cover. Depop gets the first 8.</p>
+      </div>
+
+      <div class="field">
+        <label for="title">Title <span class="count" id="title-count">0/80</span></label>
+        <input id="title" name="title" maxlength="80" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="6"></textarea>
+        <p class="hint" id="depop-hint" hidden></p>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="price">Price for every site (USD)</label>
+          <input id="price" name="price" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="condition">Condition</label>
+          <select id="condition" name="condition"><option value="">Choose…</option></select>
+        </div>
+        <div class="field">
+          <label for="brand">Brand</label>
+          <input id="brand" name="brand" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="size">Size</label>
+          <input id="size" name="size" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="color">Color</label>
+          <input id="color" name="color" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" name="category" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="hashtags">Hashtags (optional, up to 5, Depop only)</label>
+        <input id="hashtags" name="hashtags" autocomplete="off" placeholder="#vintage #denim">
+      </div>
+
+      <fieldset id="platforms"><legend>List on</legend></fieldset>
+      <p class="hint warn" id="price-hint" hidden>Poshmark takes whole-dollar prices only. Use a whole number so all sites match.</p>
+
+      <div id="form-msg" class="msg" role="alert" hidden></div>
+      <button type="submit" id="open" class="primary">Open &amp; Fill Selected Platforms</button>
+      <div class="row">
+        <button type="button" id="save">Save without opening</button>
+        <button type="button" id="new">New item</button>
+      </div>
+    </form>
+
+    <section id="progress" aria-live="polite" hidden>
+      <h2>Listing tabs</h2>
+      <ul id="jobs"></ul>
+      <p class="hint">Nothing is published for you. Check each tab, press the site’s own button, then paste the live link in Inventory.</p>
+    </section>
+  </main>
+
+  <main id="view-inventory" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+    <p id="empty" class="hint">No items yet. Items appear here when you save or open a listing.</p>
+    <table id="inventory" hidden>
+      <thead><tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Live listings</th></tr></thead>
+    </table>
+  </main>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

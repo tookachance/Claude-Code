@@ -1,0 +1,23 @@
+<!doctype html><title>Create listing</title>
+<!-- MOCK page for tests. Not a copy of the real site. {{FALLBACK}} switches off the data attributes. -->
+<style>body{font:15px sans-serif;max-width:560px;margin:24px} input,textarea{display:block;width:100%;margin:4px 0 12px;padding:6px} .menu{border:1px solid #999} [hidden]{display:none}</style>
+<header><input placeholder="What are you selling? search"><input name="title" aria-label="title"></header>
+<form onsubmit="window.published=true;return false">
+<input id="img-file-input" name="img-file-input" type="file" accept="image/*" multiple style="display:none">
+<input data-vv-name="title" placeholder="What are you selling? (required)" maxlength="80">
+<textarea data-vv-name="description" placeholder="Describe it! (required)"></textarea>
+<input data-vv-name="originalPrice" placeholder="Original Price (required)">
+<input data-vv-name="listingPrice" placeholder="Listing Price (required)">
+<input data-vv-name="brand" placeholder="Enter the Brand/Designer" id="brand">
+<ul class="menu" id="brands" hidden><li role="option">Levi's Kids</li><li role="option">Levi's</li></ul>
+<div data-test="condition"><div role="button" tabindex="0" id="cond">Select Condition</div></div>
+<ul class="menu" id="conds" hidden><li role="option">New With Tags (NWT)</li><li role="option">Like New</li><li role="option">Good<br><small>Some wear</small></li><li role="option">Fair</li></ul>
+<button>List</button></form>
+<script>
+const $=i=>document.getElementById(i);
+$('brand').addEventListener('input',()=>$('brands').hidden=false);
+$('cond').onclick=()=>$('conds').hidden=!$('conds').hidden;
+for(const li of $('brands').children)li.onclick=()=>{$('brand').value=li.innerText;$('brands').hidden=true};
+for(const li of $('conds').children)li.onclick=()=>{$('cond').textContent=li.innerText.split('\n')[0];$('conds').hidden=true};
+window.photoNames=[];$('img-file-input').onchange=e=>{photoNames=[...e.target.files].map(f=>f.name+':'+f.type+':'+f.size)};
+</script>

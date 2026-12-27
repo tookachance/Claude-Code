@@ -1,0 +1,194 @@
+{
+  "_README": [
+    "ALL page selectors live in this file. After editing it, click the reload icon on the extension's card in chrome://extensions, then open a fresh listing tab.",
+    "JSON has no comments, so any key starting with an underscore is a note and is ignored by the code.",
+    "For each field the strategies are tried top to bottom and the first visible match wins:",
+    "  1. css          - full CSS selectors, most specific first. Put a selector you copied from DevTools at the START of this list.",
+    "  2. name         - the element's name attribute (exact match).",
+    "  3. ariaLabel    - the aria-label attribute (case-insensitive; exact match first, then 'contains').",
+    "  4. placeholder  - the placeholder text (same matching as ariaLabel).",
+    "  5. label        - the visible <label> text attached to the input (same matching as ariaLabel).",
+    "Prefer data-testid, name, aria-label and id. Avoid class names like 'css-1x2y3z' or 'sc-abc123': they change every time the site is rebuilt.",
+    "optionCss lists the selectors for the choices inside an opened dropdown. iframeBody lists iframes whose <body> is the editor.",
+    "listingPages are regular expressions. Fields are only filled on a tab whose URL matches one of them."
+  ],
+
+  "poshmark": {
+    "createUrl": "https://poshmark.com/create-listing",
+    "listingPages": ["^https://(www\\.)?poshmark\\.com/create-listing"],
+    "fields": {
+      "title": {
+        "_note": "Single-line input at the top of the form. Site limit is 80 characters.",
+        "css": ["input[data-vv-name='title']", "input[data-test='title']"],
+        "name": ["title"],
+        "ariaLabel": ["title"],
+        "placeholder": ["what are you selling"],
+        "label": ["title"]
+      },
+      "description": {
+        "css": ["textarea[data-vv-name='description']", "textarea[data-test='description']"],
+        "name": ["description"],
+        "ariaLabel": ["description"],
+        "placeholder": ["describe it"],
+        "label": ["description"]
+      },
+      "brand": {
+        "_note": "Autocomplete text box. The typed text is kept even if no suggestion matches.",
+        "css": ["input[data-vv-name='brand']", "input[data-test='brand']"],
+        "name": ["brand"],
+        "ariaLabel": ["brand"],
+        "placeholder": ["enter the brand", "brand/designer", "brand"],
+        "label": ["brand"],
+        "optionCss": ["[role='option']", ".dropdown__menu li", ".dropdown__menu__item"]
+      },
+      "condition": {
+        "_note": "Dropdown trigger or native <select>.",
+        "css": ["[data-test='condition']", "select[name='condition']"],
+        "ariaLabel": ["condition"],
+        "placeholder": ["select condition"],
+        "label": ["condition"],
+        "optionCss": ["[role='option']", ".dropdown__menu li", ".dropdown__menu__item"]
+      },
+      "price": {
+        "_note": "This is the LISTING price. Do not point it at Original Price (data-vv-name='originalPrice').",
+        "css": ["input[data-vv-name='listingPrice']", "input[data-test='listing-price']"],
+        "name": ["listingPrice"],
+        "ariaLabel": ["listing price"],
+        "placeholder": ["listing price"],
+        "label": ["listing price"]
+      },
+      "photos": {
+        "_note": "The hidden <input type=file> behind the photo dropzone.",
+        "css": ["input[type='file']#img-file-input", "input[type='file'][name='img-file-input']", "input[type='file'][accept*='image']", "input[type='file']"]
+      }
+    }
+  },
+
+  "depop": {
+    "createUrl": "https://www.depop.com/products/create/",
+    "listingPages": ["^https://www\\.depop\\.com/([a-z]{2}/)?products/create"],
+    "fields": {
+      "description": {
+        "_note": "Depop has no title box, so the title goes on the first line of the description.",
+        "css": ["textarea[data-testid='description__input']", "textarea#description"],
+        "name": ["description"],
+        "ariaLabel": ["description"],
+        "placeholder": ["eg. small grey", "description"],
+        "label": ["description"]
+      },
+      "brand": {
+        "_note": "Autocomplete. May only appear after a category is chosen; the extension keeps watching for it.",
+        "css": ["input[data-testid='brand__input']", "input#brand-input", "input[id*='brand' i]"],
+        "name": ["brand"],
+        "ariaLabel": ["brand"],
+        "placeholder": ["select a brand", "search brand", "brand"],
+        "label": ["brand"],
+        "optionCss": ["[role='option']", "[role='listbox'] li"]
+      },
+      "condition": {
+        "css": ["input[data-testid='condition__input']", "input#condition-input", "input[id*='condition' i]", "button[id*='condition' i]"],
+        "name": ["condition"],
+        "ariaLabel": ["condition"],
+        "placeholder": ["select a condition", "condition"],
+        "label": ["condition"],
+        "optionCss": ["[role='option']", "[role='listbox'] li"]
+      },
+      "price": {
+        "_note": "Item price, not the shipping price.",
+        "css": ["input[data-testid='price__input']", "input[data-testid='priceAmount__input']", "input#price__input"],
+        "name": ["priceAmount", "price"],
+        "ariaLabel": ["item price", "price"],
+        "label": ["item price", "price"]
+      },
+      "photos": {
+        "_note": "Depop may use one input per photo slot. The extension fills slots in order when an input does not accept multiple files.",
+        "css": ["input[type='file'][data-testid^='upload-input']", "input[type='file'][accept*='image']", "input[type='file']"]
+      }
+    }
+  },
+
+  "vinted": {
+    "createUrl": "https://www.vinted.com/items/new",
+    "listingPages": ["^https://www\\.vinted\\.com/items/new"],
+    "fields": {
+      "title": {
+        "css": ["input[data-testid='title--input']", "input#title"],
+        "name": ["title"],
+        "ariaLabel": ["title"],
+        "placeholder": ["tell buyers what you're selling", "e.g. white cos jumper"],
+        "label": ["title"]
+      },
+      "description": {
+        "css": ["textarea[data-testid='description--input']", "textarea#description"],
+        "name": ["description"],
+        "ariaLabel": ["describe your item", "description"],
+        "placeholder": ["tell buyers more about it", "e.g. only worn"],
+        "label": ["describe your item", "description"]
+      },
+      "brand": {
+        "_note": "Appears only after a category is chosen; the extension keeps watching for it.",
+        "css": ["input[data-testid='brand-select-dropdown-input']", "input#brand"],
+        "name": ["brand"],
+        "ariaLabel": ["brand"],
+        "placeholder": ["select a brand"],
+        "label": ["brand"],
+        "optionCss": ["[role='option']", "[id^='brand-'][role='button']", "[data-testid*='brand'] li"]
+      },
+      "condition": {
+        "_note": "Appears only after a category is chosen. Labels are mapped in lib/platforms.js.",
+        "css": ["input[data-testid='category-condition-single-list-input']", "input[data-testid*='condition'][data-testid$='input']", "input#status_id", "input#condition"],
+        "name": ["condition", "status"],
+        "ariaLabel": ["condition"],
+        "placeholder": ["select condition", "select a condition"],
+        "label": ["condition"],
+        "optionCss": ["[role='option']", "[id^='condition-'][role='button']", "[data-testid*='condition'] li"]
+      },
+      "price": {
+        "css": ["input[data-testid='price-input--input']", "input#price"],
+        "name": ["price"],
+        "ariaLabel": ["price"],
+        "placeholder": ["$0.00"],
+        "label": ["price"]
+      },
+      "photos": {
+        "css": ["input[type='file'][data-testid='add-photos-input']", "input[type='file'][accept*='image']", "input[type='file']"]
+      }
+    }
+  },
+
+  "ebay": {
+    "_note": "eBay has two steps. 'prelistSearch' is on the first page (/sl/prelist/...). You pick the match and condition there, eBay opens the real form (/lstng...), and the other fields are filled on that page.",
+    "createUrl": "https://www.ebay.com/sl/prelist/suggest",
+    "listingPages": ["^https://www\\.ebay\\.com/sl/", "^https://www\\.ebay\\.com/lstng"],
+    "fields": {
+      "prelistSearch": {
+        "css": ["input[data-testid='keyword-input']", ".keyword-suggestion input[type='text']"],
+        "name": ["keyword", "keywords"],
+        "ariaLabel": ["tell us what you're selling", "enter brand, model", "what are you selling"],
+        "placeholder": ["tell us what you're selling", "enter brand, model", "what are you selling"]
+      },
+      "title": {
+        "css": ["input[name='title']", ".summary__title input[type='text']"],
+        "name": ["title"],
+        "ariaLabel": ["item title", "title"],
+        "label": ["item title", "title"]
+      },
+      "description": {
+        "_note": "The rich-text editor is an iframe. If it stops working, tick 'Show HTML code' on the page: the plain textarea it reveals is matched by the css line.",
+        "css": ["textarea[name='description']"],
+        "iframeBody": ["iframe[id^='se-rte-frame']", ".summary__description iframe", "iframe[title*='description' i]"],
+        "ariaLabel": ["description"]
+      },
+      "price": {
+        "_note": "Buy It Now price. Auction start price is deliberately not matched.",
+        "css": ["input[name='price']", "input[name='binPrice']"],
+        "name": ["price", "binPrice"],
+        "ariaLabel": ["item price", "buy it now price", "price"],
+        "label": ["item price", "buy it now price"]
+      },
+      "photos": {
+        "css": ["input[type='file']#fehelix-uploader", ".uploader-ui input[type='file']", "input[type='file'][accept*='image']", "input[type='file']"]
+      }
+    }
+  }
+}

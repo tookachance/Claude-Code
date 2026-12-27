@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Clothing Cross-Lister",
+  "version": "1.0.0",
+  "description": "Fill one form, then pre-fill listings on Poshmark, Depop, Vinted and eBay at the same price. Never publishes for you.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "scripting"],
+  "host_permissions": [
+    "https://poshmark.com/*",
+    "https://*.poshmark.com/*",
+    "https://*.depop.com/*",
+    "https://*.vinted.com/*",
+    "https://*.ebay.com/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel/index.html" },
+  "action": { "default_title": "Open Clothing Cross-Lister" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

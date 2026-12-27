@@ -1,0 +1,10 @@
+<!doctype html><title>Complete your listing</title>
+<!-- MOCK page for tests: prefilled title and price, and a rich-text iframe. -->
+<style>body{font:15px sans-serif;max-width:560px;margin:24px} label{display:block;margin-top:10px}</style>
+<input type="file" id="fehelix-uploader" multiple hidden>
+<label for="t">Item title</label><input id="t" name="title" value="levi jeans suggested">
+<iframe id="se-rte-frame__summary" srcdoc="<body contenteditable=true></body>" height="120"></iframe>
+<label for="st">Starting bid</label><input id="st" name="startPrice">
+<label for="p">Item price</label><input id="p" name="price" value="19.99">
+<button onclick="window.published=true">List it</button>
+<script>window.photoNames=[];document.getElementById('fehelix-uploader').onchange=e=>photoNames.push(...[...e.target.files].map(f=>f.name))</script>
